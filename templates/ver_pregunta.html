@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+    <a href="/preguntas">← Volver</a>
+    <h1>{{ pregunta.titulo }}</h1>
+    <p>{{ pregunta.contenido }}</p>
+    <p><small>por {{ pregunta.autor.nombre }} — {{ pregunta.fecha.strftime('%d/%m/%Y') }}</small></p>
+    <hr>
+    <h2>Respuestas</h2>
+    {% for respuesta in pregunta.respuestas %}
+        <div style="background: {% if respuesta.es_ia %}#f0f7ff{% else %}#f9f9f9{% endif %}; padding: 12px; margin: 8px 0; border-radius: 6px;">
+            {% if respuesta.es_ia %}
+                <strong>🤖 Asistente IA</strong>
+            {% endif %}
+            <p>{{ respuesta.contenido }}</p>
+        </div>
+    {% endfor %}
+{% endblock %}

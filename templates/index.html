@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h1>Bienvenido, {{ usuario.nombre }}</h1>
+    <a href="/preguntas">Ver preguntas del foro</a> |
+    <a href="/preguntas/nueva">Nueva pregunta</a> |
+    <a href="/logout">Cerrar sesión</a>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h1>Preguntas</h1>
+    <a href="/preguntas/nueva">+ Nueva pregunta</a>
+    <a href="/logout" style="float:right">Cerrar sesión</a>
+    <hr>
+    {% for pregunta in preguntas %}
+        <div>
+            <h3><a href="/preguntas/{{ pregunta.id }}">{{ pregunta.titulo }}</a></h3>
+            <p>por {{ pregunta.autor.nombre }} — {{ pregunta.fecha.strftime('%d/%m/%Y') }}</p>
+            <hr>
+        </div>
+    {% else %}
+        <p>No hay preguntas todavía. ¡Sé el primero!</p>
+    {% endfor %}
+{% endblock %}
